@@ -1,0 +1,47 @@
+# Video Tools 配置文件
+# 请根据实际环境修改以下配置
+
+# FFmpeg 配置
+ffmpeg:
+  path: "ffmpeg"                    # FFmpeg可执行文件路径
+  timeout: 300                       # 处理超时时间（秒）
+  temp_dir: "./temp"                 # 临时文件目录
+
+# AI 配置
+ai:
+  provider: "claude"                 # AI服务提供商 (claude/openai)
+  model: "claude-opus-4-6"          # 使用的模型
+  max_tokens: 1024                   # 最大输出token数
+  temperature: 0.7                  # 生成温度
+
+# 视频分析配置
+analysis:
+  quality_threshold: 0.7             # 质量评分阈值
+  scene_change_threshold: 0.5        # 场景切换检测阈值
+  keyframe_count: 10                 # 提取关键帧数量
+  supported_formats:                 # 支持的视频格式
+    - mp4
+    - avi
+    - mov
+    - mkv
+    - flv
+    - wmv
+
+# 视频剪辑配置
+editor:
+  default_format: "mp4"             # 默认输出格式
+  default_codec: "libx264"           # 默认视频编码
+  default_audio_codec: "aac"        # 默认音频编码
+  crf: 23                            # 视频质量 (0-51, 越低越好)
+
+# CLI 配置
+cli:
+  verbose: true                     # 详细输出模式
+  color: true                       # 彩色输出
+  confirm_destructive: true         # 危险操作需要确认
+
+# 日志配置
+logging:
+  level: "INFO"                     # 日志级别 (DEBUG/INFO/WARNING/ERROR)
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "./video-tools.log"         # 日志文件路径
